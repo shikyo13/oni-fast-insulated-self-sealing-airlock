@@ -28,9 +28,13 @@ namespace FastInsulatedSelfSealingAirLock
             PatchClass(harmony, typeof(DoorAnimPatch));
             PatchClass(harmony, typeof(DoorWorkableGetAnimPatch));
             PatchClass(harmony, typeof(DoorSetSimStatePatch));
+            PatchClass(harmony, typeof(DoorOpenedTemperaturePatch));
+            PatchClass(harmony, typeof(DoorControlStatePatch));
             PatchClass(harmony, typeof(DoorOnSpawnPatch));
             PatchClass(harmony, typeof(DoorCleanUpPatch));
             PatchClass(harmony, typeof(GameLeakSamplerPatch));
+            PatchClass(harmony, typeof(RecordAirlockConstructionPatch));
+            PatchClass(harmony, typeof(RefundAirlockConstructionPatch));
             FISSACLog.Log("Lifecycle", "OnAllModsLoaded patch installation complete.");
         }
 

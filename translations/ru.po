@@ -31,9 +31,33 @@ msgid "Fast Insulated Self-Sealing Airlock"
 msgstr "Быстрый изолированный самогерметизирующийся шлюз"
 
 msgctxt "FastInsulatedSelfSealingAirLock.ModStrings.Building.EFFECT"
-msgid "When set to AUTO or LOCKED, the airlock can be completely isolated from gas, liquid and temperature exchanges on both sides of the airlock."
-msgstr "В режиме АВТО или ЗАБЛОКИРОВАНО шлюз полностью изолирует обмен газами, жидкостями и теплом между двумя сторонами."
+msgid "When set to AUTO or LOCKED, the airlock blocks gas and liquid exchange. Heat transfer is configurable in Mod Options; the default is perfect insulation."
+msgstr "В режиме АВТО или ЗАПЕРТО шлюз блокирует обмен газами и жидкостями. Теплообмен настраивается в параметрах мода; по умолчанию включена полная теплоизоляция."
 
 msgctxt "FastInsulatedSelfSealingAirLock.ModStrings.Building.DESC"
 msgid "Nothing special, just SUPER FAST!"
 msgstr "Ничего особенного, просто СУПЕРБЫСТРО!"
+
+msgctxt "FastInsulatedSelfSealingAirLock.ModStrings.Options.CONDUCTIVITY_TITLE"
+msgid "Thermal Conductivity Multiplier"
+msgstr "Множитель теплопроводности"
+
+msgctxt "FastInsulatedSelfSealingAirLock.ModStrings.Options.CONDUCTIVITY_TOOLTIPS"
+msgid "Heat transfer in AUTO or LOCKED mode: 0 = perfect insulation (default), 0.02 = 2% of the material's normal conductivity, 1 = normal conductivity. Gas and liquid stay sealed. Restart required."
+msgstr "Теплообмен в режиме АВТО или ЗАПЕРТО: 0 = полная теплоизоляция (по умолчанию), 0.02 = 2% обычной теплопроводности материала, 1 = обычная теплопроводность. Газы и жидкости остаются заблокированными. Требуется перезапуск."
+
+msgctxt "FastInsulatedSelfSealingAirLock.ModStrings.Options.REED_FIBER_TITLE"
+msgid "Additional Reed Fiber (kg)"
+msgstr "Дополнительное тростниковое волокно (кг)"
+
+msgctxt "FastInsulatedSelfSealingAirLock.ModStrings.Options.REED_FIBER_TOOLTIPS"
+msgid "Add 0-200 kg of Reed Fiber to the normal metal construction cost. 0 disables this extra cost (default). Applies to new construction after restarting; existing doors remain usable."
+msgstr "Добавляет 0–200 кг тростникового волокна к обычной стоимости металла. 0 отключает доплату (по умолчанию). Применяется к новому строительству после перезапуска; существующие двери остаются работоспособными."
+
+msgctxt "FastInsulatedSelfSealingAirLock.ModStrings.Options.PLASTIC_TITLE"
+msgid "Additional Plastic (kg)"
+msgstr "Дополнительный пластик (кг)"
+
+msgctxt "FastInsulatedSelfSealingAirLock.ModStrings.Options.PLASTIC_TOOLTIPS"
+msgid "Add 0-200 kg of Plastic to the normal metal construction cost. 0 disables this extra cost (default). Applies to new construction after restarting; existing doors remain usable."
+msgstr "Добавляет 0–200 кг пластика к обычной стоимости металла. 0 отключает доплату (по умолчанию). Применяется к новому строительству после перезапуска; существующие двери остаются работоспособными."

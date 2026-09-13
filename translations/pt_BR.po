@@ -31,9 +31,33 @@ msgid "Fast Insulated Self-Sealing Airlock"
 msgstr "Eclusa rápida isolada e auto vedante"
 
 msgctxt "FastInsulatedSelfSealingAirLock.ModStrings.Building.EFFECT"
-msgid "When set to AUTO or LOCKED, the airlock can be completely isolated from gas, liquid and temperature exchanges on both sides of the airlock."
-msgstr "Quando definida como AUTO ou BLOQUEADA, a eclusa pode isolar completamente as trocas de gás, líquido e temperatura entre os dois lados."
+msgid "When set to AUTO or LOCKED, the airlock blocks gas and liquid exchange. Heat transfer is configurable in Mod Options; the default is perfect insulation."
+msgstr "Em AUTO ou TRANCADO, a comporta bloqueia a troca de gases e líquidos. A transferência de calor pode ser configurada nas opções do mod; o padrão é isolamento perfeito."
 
 msgctxt "FastInsulatedSelfSealingAirLock.ModStrings.Building.DESC"
 msgid "Nothing special, just SUPER FAST!"
 msgstr "Nada especial, só SUPER RÁPIDA!"
+
+msgctxt "FastInsulatedSelfSealingAirLock.ModStrings.Options.CONDUCTIVITY_TITLE"
+msgid "Thermal Conductivity Multiplier"
+msgstr "Multiplicador de condutividade térmica"
+
+msgctxt "FastInsulatedSelfSealingAirLock.ModStrings.Options.CONDUCTIVITY_TOOLTIPS"
+msgid "Heat transfer in AUTO or LOCKED mode: 0 = perfect insulation (default), 0.02 = 2% of the material's normal conductivity, 1 = normal conductivity. Gas and liquid stay sealed. Restart required."
+msgstr "Transferência de calor em AUTO ou TRANCADO: 0 = isolamento perfeito (padrão), 0.02 = 2% da condutividade normal do material, 1 = condutividade normal. Gases e líquidos continuam bloqueados. É necessário reiniciar."
+
+msgctxt "FastInsulatedSelfSealingAirLock.ModStrings.Options.REED_FIBER_TITLE"
+msgid "Additional Reed Fiber (kg)"
+msgstr "Fibra de junco adicional (kg)"
+
+msgctxt "FastInsulatedSelfSealingAirLock.ModStrings.Options.REED_FIBER_TOOLTIPS"
+msgid "Add 0-200 kg of Reed Fiber to the normal metal construction cost. 0 disables this extra cost (default). Applies to new construction after restarting; existing doors remain usable."
+msgstr "Adiciona 0–200 kg de fibra de junco ao custo normal de metal. 0 desativa o custo adicional (padrão). Aplica-se a novas construções após reiniciar; as portas existentes continuam utilizáveis."
+
+msgctxt "FastInsulatedSelfSealingAirLock.ModStrings.Options.PLASTIC_TITLE"
+msgid "Additional Plastic (kg)"
+msgstr "Plástico adicional (kg)"
+
+msgctxt "FastInsulatedSelfSealingAirLock.ModStrings.Options.PLASTIC_TOOLTIPS"
+msgid "Add 0-200 kg of Plastic to the normal metal construction cost. 0 disables this extra cost (default). Applies to new construction after restarting; existing doors remain usable."
+msgstr "Adiciona 0–200 kg de plástico ao custo normal de metal. 0 desativa o custo adicional (padrão). Aplica-se a novas construções após reiniciar; as portas existentes continuam utilizáveis."

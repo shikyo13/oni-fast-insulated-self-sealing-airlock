@@ -31,9 +31,33 @@ msgid "Fast Insulated Self-Sealing Airlock"
 msgstr "Schnelle isolierte selbstabdichtende Luftschleuse"
 
 msgctxt "FastInsulatedSelfSealingAirLock.ModStrings.Building.EFFECT"
-msgid "When set to AUTO or LOCKED, the airlock can be completely isolated from gas, liquid and temperature exchanges on both sides of the airlock."
-msgstr "Bei AUTO oder VERRIEGELT kann die Luftschleuse Gas-, Flüssigkeits- und Wärmeaustausch zwischen beiden Seiten vollständig isolieren."
+msgid "When set to AUTO or LOCKED, the airlock blocks gas and liquid exchange. Heat transfer is configurable in Mod Options; the default is perfect insulation."
+msgstr "Bei AUTO oder VERRIEGELT blockiert die Luftschleuse den Gas- und Flüssigkeitsaustausch. Die Wärmeübertragung ist in den Mod-Optionen einstellbar; standardmäßig ist sie vollständig isoliert."
 
 msgctxt "FastInsulatedSelfSealingAirLock.ModStrings.Building.DESC"
 msgid "Nothing special, just SUPER FAST!"
 msgstr "Nichts Besonderes, nur SUPER SCHNELL!"
+
+msgctxt "FastInsulatedSelfSealingAirLock.ModStrings.Options.CONDUCTIVITY_TITLE"
+msgid "Thermal Conductivity Multiplier"
+msgstr "Wärmeleitfähigkeitsmultiplikator"
+
+msgctxt "FastInsulatedSelfSealingAirLock.ModStrings.Options.CONDUCTIVITY_TOOLTIPS"
+msgid "Heat transfer in AUTO or LOCKED mode: 0 = perfect insulation (default), 0.02 = 2% of the material's normal conductivity, 1 = normal conductivity. Gas and liquid stay sealed. Restart required."
+msgstr "Wärmeübertragung bei AUTO oder VERRIEGELT: 0 = perfekte Isolierung (Standard), 0.02 = 2 % der normalen Materialleitfähigkeit, 1 = normale Leitfähigkeit. Gas und Flüssigkeit bleiben abgedichtet. Neustart erforderlich."
+
+msgctxt "FastInsulatedSelfSealingAirLock.ModStrings.Options.REED_FIBER_TITLE"
+msgid "Additional Reed Fiber (kg)"
+msgstr "Zusätzliche Schilffaser (kg)"
+
+msgctxt "FastInsulatedSelfSealingAirLock.ModStrings.Options.REED_FIBER_TOOLTIPS"
+msgid "Add 0-200 kg of Reed Fiber to the normal metal construction cost. 0 disables this extra cost (default). Applies to new construction after restarting; existing doors remain usable."
+msgstr "Fügt den normalen Metallbaukosten 0–200 kg Schilffaser hinzu. 0 deaktiviert die Zusatzkosten (Standard). Gilt nach einem Neustart für Neubauten; bestehende Türen bleiben nutzbar."
+
+msgctxt "FastInsulatedSelfSealingAirLock.ModStrings.Options.PLASTIC_TITLE"
+msgid "Additional Plastic (kg)"
+msgstr "Zusätzlicher Kunststoff (kg)"
+
+msgctxt "FastInsulatedSelfSealingAirLock.ModStrings.Options.PLASTIC_TOOLTIPS"
+msgid "Add 0-200 kg of Plastic to the normal metal construction cost. 0 disables this extra cost (default). Applies to new construction after restarting; existing doors remain usable."
+msgstr "Fügt den normalen Metallbaukosten 0–200 kg Kunststoff hinzu. 0 deaktiviert die Zusatzkosten (Standard). Gilt nach einem Neustart für Neubauten; bestehende Türen bleiben nutzbar."

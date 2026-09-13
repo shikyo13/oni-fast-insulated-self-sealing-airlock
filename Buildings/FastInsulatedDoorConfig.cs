@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using PeterHan.PLib.Options;
 using TUNING;
 using UnityEngine;
@@ -6,10 +7,25 @@ namespace FastInsulatedSelfSealingAirLock
 {
     internal sealed class FastInsulatedDoorConfig : IBuildingConfig
     {
-        private readonly int multiplier = SingletonOptions<Options>.Instance.Multiplier;
+        private readonly Options options = SingletonOptions<Options>.Instance;
 
         public override BuildingDef CreateBuildingDef()
         {
+            // Keep metal first: ONI uses the first ingredient for the door's element.
+            // Copy the tuning arrays so optional costs cannot change other recipes.
+            var masses = new List<float>(BUILDINGS.CONSTRUCTION_MASS_KG.TIER3);
+            var materials = new List<string>(MATERIALS.ALL_METALS);
+            if (options.ReedFiberCost > 0)
+            {
+                masses.Add(options.ReedFiberCost);
+                materials.Add("BasicFabric");
+            }
+            if (options.PlasticCost > 0)
+            {
+                masses.Add(options.PlasticCost);
+                materials.AddRange(MATERIALS.PLASTICS);
+            }
+
             var def = BuildingTemplates.CreateBuildingDef(
                 AirlockConstants.BuildingId,
                 1,
@@ -17,15 +33,15 @@ namespace FastInsulatedSelfSealingAirLock
                 "Insulated_door_manual_kanim",
                 30,
                 60f,
-                BUILDINGS.CONSTRUCTION_MASS_KG.TIER3,
-                MATERIALS.ALL_METALS,
+                masses.ToArray(),
+                materials.ToArray(),
                 1600f,
                 BuildLocationRule.Tile,
                 BUILDINGS.DECOR.PENALTY.TIER2,
                 NOISE_POLLUTION.NONE,
                 1f);
 
-            def.ThermalConductivity = 0f;
+            def.ThermalConductivity = options.ThermalConductivity;
             def.BaseMeltingPoint = 9999f;
             def.Overheatable = false;
             def.Floodable = false;
@@ -48,11 +64,15 @@ namespace FastInsulatedSelfSealingAirLock
         {
             var door = go.AddOrGet<Door>();
             door.hasComplexUserControls = true;
-            door.poweredAnimSpeed = multiplier;
-            door.unpoweredAnimSpeed = multiplier;
+            door.poweredAnimSpeed = options.Multiplier;
+            door.unpoweredAnimSpeed = options.Multiplier;
+            // Use the same multiplier in the native door lifecycle, including cleanup
+            // of both occupied cells when this door is removed or rotated.
+            door.insulationModifier = options.ThermalConductivity;
             door.doorType = Door.DoorType.ManualPressure;
 
-            go.AddOrGet<Insulator>();
+            // Door handles both occupied cells. The generic Insulator handles only
+            // the anchor and can overwrite an explicitly opened door's spawn state.
             go.AddOrGet<ZoneTile>();
             go.AddOrGet<AccessControl>();
             go.AddOrGet<KBoxCollider2D>();
@@ -64,6 +84,8 @@ namespace FastInsulatedSelfSealingAirLock
 
         public override void DoPostConfigureComplete(GameObject go)
         {
+            go.AddOrGet<AirlockConstructionCosts>();
+            go.AddOrGet<AirlockTemperature>();
             go.GetComponent<AccessControl>().controlEnabled = true;
             go.GetComponent<KBatchedAnimController>().initialAnim = "closed";
         }

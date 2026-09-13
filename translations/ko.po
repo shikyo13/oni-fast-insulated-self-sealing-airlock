@@ -31,9 +31,33 @@ msgid "Fast Insulated Self-Sealing Airlock"
 msgstr "빠른 단열 자동 밀폐 에어락"
 
 msgctxt "FastInsulatedSelfSealingAirLock.ModStrings.Building.EFFECT"
-msgid "When set to AUTO or LOCKED, the airlock can be completely isolated from gas, liquid and temperature exchanges on both sides of the airlock."
-msgstr "자동 또는 잠금 상태로 설정하면 에어락 양쪽의 기체, 액체, 열 교환을 완전히 차단할 수 있습니다."
+msgid "When set to AUTO or LOCKED, the airlock blocks gas and liquid exchange. Heat transfer is configurable in Mod Options; the default is perfect insulation."
+msgstr "자동 또는 잠금 모드에서 에어록은 기체와 액체의 이동을 차단합니다. 열전달은 모드 옵션에서 설정할 수 있으며 기본값은 완전 단열입니다."
 
 msgctxt "FastInsulatedSelfSealingAirLock.ModStrings.Building.DESC"
 msgid "Nothing special, just SUPER FAST!"
 msgstr "특별한 건 없고, 그냥 엄청 빠릅니다!"
+
+msgctxt "FastInsulatedSelfSealingAirLock.ModStrings.Options.CONDUCTIVITY_TITLE"
+msgid "Thermal Conductivity Multiplier"
+msgstr "열전도율 배율"
+
+msgctxt "FastInsulatedSelfSealingAirLock.ModStrings.Options.CONDUCTIVITY_TOOLTIPS"
+msgid "Heat transfer in AUTO or LOCKED mode: 0 = perfect insulation (default), 0.02 = 2% of the material's normal conductivity, 1 = normal conductivity. Gas and liquid stay sealed. Restart required."
+msgstr "자동 또는 잠금 모드의 열전달: 0 = 완전 단열(기본값), 0.02 = 재료의 일반 열전도율의 2%, 1 = 일반 열전도율. 기체와 액체는 계속 차단됩니다. 재시작이 필요합니다."
+
+msgctxt "FastInsulatedSelfSealingAirLock.ModStrings.Options.REED_FIBER_TITLE"
+msgid "Additional Reed Fiber (kg)"
+msgstr "추가 갈대 섬유 (kg)"
+
+msgctxt "FastInsulatedSelfSealingAirLock.ModStrings.Options.REED_FIBER_TOOLTIPS"
+msgid "Add 0-200 kg of Reed Fiber to the normal metal construction cost. 0 disables this extra cost (default). Applies to new construction after restarting; existing doors remain usable."
+msgstr "기본 금속 건설 비용에 갈대 섬유 0~200 kg을 추가합니다. 0은 추가 비용 없음(기본값)입니다. 재시작 후 새 건설에 적용되며 기존 문은 계속 사용할 수 있습니다."
+
+msgctxt "FastInsulatedSelfSealingAirLock.ModStrings.Options.PLASTIC_TITLE"
+msgid "Additional Plastic (kg)"
+msgstr "추가 플라스틱 (kg)"
+
+msgctxt "FastInsulatedSelfSealingAirLock.ModStrings.Options.PLASTIC_TOOLTIPS"
+msgid "Add 0-200 kg of Plastic to the normal metal construction cost. 0 disables this extra cost (default). Applies to new construction after restarting; existing doors remain usable."
+msgstr "기본 금속 건설 비용에 플라스틱 0~200 kg을 추가합니다. 0은 추가 비용 없음(기본값)입니다. 재시작 후 새 건설에 적용되며 기존 문은 계속 사용할 수 있습니다."

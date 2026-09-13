@@ -6,6 +6,12 @@ namespace FastInsulatedSelfSealingAirLock
         {
             public static LocString MULTIPLIER_TITLE = "Door Speed Multiplier";
             public static LocString MULTIPLIER_TOOLTIPS = "The multiplier base is the speed of the game's native Manual Airlock.";
+            public static LocString CONDUCTIVITY_TITLE = "Thermal Conductivity Multiplier";
+            public static LocString CONDUCTIVITY_TOOLTIPS = "Heat transfer in AUTO or LOCKED mode: 0 = perfect insulation (default), 0.02 = 2% of the material's normal conductivity, 1 = normal conductivity. Gas and liquid stay sealed. Restart required.";
+            public static LocString REED_FIBER_TITLE = "Additional Reed Fiber (kg)";
+            public static LocString REED_FIBER_TOOLTIPS = "Add 0-200 kg of Reed Fiber to the normal metal construction cost. 0 disables this extra cost (default). Applies to new construction after restarting; existing doors remain usable.";
+            public static LocString PLASTIC_TITLE = "Additional Plastic (kg)";
+            public static LocString PLASTIC_TOOLTIPS = "Add 0-200 kg of Plastic to the normal metal construction cost. 0 disables this extra cost (default). Applies to new construction after restarting; existing doors remain usable.";
             public static LocString DEBUG_LOGGING_TITLE = "Debug Logging";
             public static LocString DEBUG_LOGGING_TOOLTIPS = "Write detailed diagnostics to FISSAC.log next to Player.log. Enable only when troubleshooting.";
         }
@@ -13,7 +19,7 @@ namespace FastInsulatedSelfSealingAirLock
         public static class Building
         {
             public static LocString NAME = "Fast Insulated Self-Sealing Airlock";
-            public static LocString EFFECT = "When set to AUTO or LOCKED, the airlock can be completely isolated from gas, liquid and temperature exchanges on both sides of the airlock.";
+            public static LocString EFFECT = "When set to AUTO or LOCKED, the airlock blocks gas and liquid exchange. Heat transfer is configurable in Mod Options; the default is perfect insulation.";
             public static LocString DESC = "Nothing special, just SUPER FAST!";
         }
     }

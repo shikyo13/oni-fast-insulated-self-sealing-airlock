@@ -40,7 +40,7 @@ namespace FastInsulatedSelfSealingAirLock
             return prefabId != null && prefabId.PrefabTag == AirlockConstants.BuildingId;
         }
 
-        public static void EnsureValidDoorTemperature(Door door, IList<int> cells, string phase)
+        public static void PrepareDoorTemperature(Door door, bool opening, IList<int> cells, string phase)
         {
             if (!IsFastAirlockDoor(door))
             {
@@ -48,45 +48,69 @@ namespace FastInsulatedSelfSealingAirLock
             }
 
             var primaryElement = door.GetComponent<PrimaryElement>();
-            if (primaryElement == null || primaryElement.Temperature > 0f)
+            if (primaryElement == null) return;
+            var state = door.GetComponent<AirlockTemperature>();
+            if (opening)
             {
-                return;
+                var temperatures = GameComps.StructureTemperatures;
+                var handle = temperatures.GetHandle(door.gameObject);
+                // Match vanilla's guard: only this path queues the Dig callbacks.
+                if (handle.IsValid() && temperatures.IsBypassed(handle) && cells != null)
+                    state?.BeginOpening(GetBestDoorTemperature(primaryElement, cells), cells.Count);
             }
 
-            float repairedTemperature = GetBestDoorTemperature(primaryElement, cells);
-            if (repairedTemperature <= 0f)
+            float temperature = primaryElement.Temperature;
+            if (AirlockTemperature.IsValid(temperature))
             {
+                state?.Remember(temperature);
                 return;
             }
-
-            float previousTemperature = primaryElement.Temperature;
-            primaryElement.Temperature = repairedTemperature;
-            DoorDiagnostics.LogTemperatureRepair(phase, door, previousTemperature, repairedTemperature);
+            float repaired = GetBestDoorTemperature(primaryElement, cells);
+            primaryElement.Temperature = repaired;
+            state?.Remember(repaired);
+            DoorDiagnostics.LogTemperatureRepair(phase, door, temperature, repaired);
         }
 
         public static void RepairInvalidTemperatureRead(PrimaryElement primaryElement, ref float __result, string phase)
         {
-            if (__result > 0f || !IsFastAirlockPrimaryElement(primaryElement))
+            if (!IsFastAirlockPrimaryElement(primaryElement)) return;
+
+            var state = primaryElement.GetComponent<AirlockTemperature>();
+            // While Dig callbacks are pending, neither the emptied cells nor the
+            // bypassed building heat-exchange buffer owns the door temperature.
+            if (state != null && state.TryGetOpeningTemperature(out float openingTemperature))
             {
+                __result = openingTemperature;
+                return;
+            }
+            if (AirlockTemperature.IsValid(__result))
+            {
+                state?.Remember(__result);
                 return;
             }
 
             var building = primaryElement.GetComponent<Building>();
             float repairedTemperature = GetBestDoorTemperature(primaryElement, building?.PlacementCells);
-            if (repairedTemperature <= 0f)
-            {
-                return;
-            }
-
             float previousTemperature = __result;
             __result = repairedTemperature;
-            bool updatedInternalTemperature = primaryElement.InternalTemperature <= 0f;
-            if (updatedInternalTemperature)
-            {
-                primaryElement.InternalTemperature = repairedTemperature;
-            }
+            bool updatedInternalTemperature = primaryElement.InternalTemperature != repairedTemperature;
+            primaryElement.InternalTemperature = repairedTemperature;
+            state?.Remember(repairedTemperature);
 
             DoorDiagnostics.LogTemperatureReadRepair(phase, primaryElement, previousTemperature, repairedTemperature, updatedInternalTemperature);
+        }
+
+        public static void CompleteDoorOpening(Door door)
+        {
+            if (door == null || !IsFastAirlockDoor(door)) return;
+            var state = door.GetComponent<AirlockTemperature>();
+            if (state != null && state.CompleteOpening(out float temperature))
+            {
+                // Vanilla has now un-bypassed the building. Set through the public
+                // setter so the live heat-exchange record receives the captured
+                // temperature with nonzero mass, not just the serialized cache.
+                door.GetComponent<PrimaryElement>().Temperature = temperature;
+            }
         }
 
         public static void ApplySelfSealingState(Door door, IList<int> cells, string phase)
@@ -110,7 +134,7 @@ namespace FastInsulatedSelfSealingAirLock
                     }
                     else
                     {
-                        SimMessages.SetInsulation(cell, 0f);
+                        SimMessages.SetInsulation(cell, door.building.Def.ThermalConductivity);
                         SimMessages.SetCellProperties(cell, AirlockConstants.DoorCellProperties, AirlockConstants.NoCallback);
                     }
                 }
@@ -125,40 +149,33 @@ namespace FastInsulatedSelfSealingAirLock
 
         private static float GetBestDoorTemperature(PrimaryElement primaryElement, IList<int> cells)
         {
-            if (primaryElement.InternalTemperature > 0f)
-            {
-                return primaryElement.InternalTemperature;
-            }
-
-            float cellTemperatureTotal = 0f;
-            int cellTemperatureCount = 0;
+            double weightedTemperature = 0;
+            double totalMass = 0;
 
             if (cells != null)
             {
                 foreach (int cell in cells)
                 {
-                    if (!Grid.IsValidCell(cell) || Grid.Temperature[cell] <= 0f)
+                    if (!Grid.IsValidCell(cell) || !AirlockTemperature.IsValid(Grid.Temperature[cell]) ||
+                        Grid.Element[cell] == null || Grid.Element[cell].id != primaryElement.ElementID ||
+                        !Grid.Element[cell].IsSolid || Grid.Mass[cell] <= 0f || float.IsInfinity(Grid.Mass[cell]))
                     {
                         continue;
                     }
 
-                    cellTemperatureTotal += Grid.Temperature[cell];
-                    cellTemperatureCount++;
+                    weightedTemperature += Grid.Temperature[cell] * (double)Grid.Mass[cell];
+                    totalMass += Grid.Mass[cell];
                 }
             }
 
-            if (cellTemperatureCount > 0)
-            {
-                return cellTemperatureTotal / cellTemperatureCount;
-            }
-
+            float sampled = totalMass > 0 ? (float)(weightedTemperature / totalMass) : 0f;
             Element element = ElementLoader.FindElementByHash(primaryElement.ElementID);
-            if (element != null && element.defaultValues.temperature > 0f)
-            {
-                return element.defaultValues.temperature;
-            }
-
-            return 300f;
+            float fallback = element?.defaultValues.temperature ?? 300f;
+            var state = primaryElement.GetComponent<AirlockTemperature>();
+            if (state != null) return state.Resolve(sampled, primaryElement.InternalTemperature, fallback);
+            if (AirlockTemperature.IsValid(sampled)) return sampled;
+            if (AirlockTemperature.IsValid(primaryElement.InternalTemperature)) return primaryElement.InternalTemperature;
+            return AirlockTemperature.IsValid(fallback) ? fallback : 300f;
         }
     }
 
@@ -319,11 +336,11 @@ namespace FastInsulatedSelfSealingAirLock
     [HarmonyPatch(typeof(Door), "SetSimState")]
     public static class DoorSetSimStatePatch
     {
-        public static void Prefix(Door __instance, IList<int> cells)
+        public static void Prefix(Door __instance, bool is_door_open, IList<int> cells)
         {
             try
             {
-                DoorPatchHelpers.EnsureValidDoorTemperature(__instance, cells, "SetSimState.Prefix");
+                DoorPatchHelpers.PrepareDoorTemperature(__instance, is_door_open, cells, "SetSimState.Prefix");
             }
             catch (Exception ex)
             {
@@ -342,6 +359,19 @@ namespace FastInsulatedSelfSealingAirLock
                 DoorDiagnostics.LogPatchException("DoorSetSimStatePatch.Postfix", __instance, ex);
             }
         }
+    }
+
+    [HarmonyPatch(typeof(Door), "OnSimDoorOpened")]
+    public static class DoorOpenedTemperaturePatch
+    {
+        public static void Postfix(Door __instance) => DoorPatchHelpers.CompleteDoorOpening(__instance);
+    }
+
+    [HarmonyPatch(typeof(Door), "RefreshControlState")]
+    public static class DoorControlStatePatch
+    {
+        public static void Postfix(Door __instance) =>
+            DoorPatchHelpers.ApplySelfSealingState(__instance, __instance.building?.PlacementCells, "RefreshControlState.Postfix");
     }
 
     [HarmonyPatch(typeof(Door), "OnSpawn")]
