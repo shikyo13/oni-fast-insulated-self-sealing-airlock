@@ -5,7 +5,7 @@ using PeterHan.PLib.Options;
 
 namespace FastInsulatedSelfSealingAirLock
 {
-    [ConfigFile("FastInsulatedSelfSealingAirLock.json", false, true)]
+    // Retain the mod-local config.json path used by existing Workshop installations.
     [JsonObject(MemberSerialization.OptIn)]
     public sealed class Options : SingletonOptions<Options>, IOptions
     {

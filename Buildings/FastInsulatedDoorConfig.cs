@@ -11,30 +11,18 @@ namespace FastInsulatedSelfSealingAirLock
 
         public override BuildingDef CreateBuildingDef()
         {
-            // Keep metal first: ONI uses the first ingredient for the door's element.
-            // Copy the tuning arrays so optional costs cannot change other recipes.
-            var masses = new List<float>(BUILDINGS.CONSTRUCTION_MASS_KG.TIER3);
-            var materials = new List<string>(MATERIALS.ALL_METALS);
-            if (options.ReedFiberCost > 0)
-            {
-                masses.Add(options.ReedFiberCost);
-                materials.Add("BasicFabric");
-            }
-            if (options.PlasticCost > 0)
-            {
-                masses.Add(options.PlasticCost);
-                materials.AddRange(MATERIALS.PLASTICS);
-            }
-
+            GetConstructionRecipe(options, out float[] masses, out string[] materials);
+            string animation = Assets.TryGetAnim("Insulated_door_manual_kanim", out var customAnimation)
+                && customAnimation != null ? "Insulated_door_manual_kanim" : "door_manual_kanim";
             var def = BuildingTemplates.CreateBuildingDef(
                 AirlockConstants.BuildingId,
                 1,
                 2,
-                "Insulated_door_manual_kanim",
+                animation,
                 30,
                 60f,
-                masses.ToArray(),
-                materials.ToArray(),
+                masses,
+                materials,
                 1600f,
                 BuildLocationRule.Tile,
                 BUILDINGS.DECOR.PENALTY.TIER2,
@@ -58,6 +46,29 @@ namespace FastInsulatedSelfSealingAirLock
             SoundEventVolumeCache.instance.AddVolume("door_manual_kanim", "ManualPressureDoor_open", NOISE_POLLUTION.NOISY.TIER2);
             SoundEventVolumeCache.instance.AddVolume("door_manual_kanim", "ManualPressureDoor_close", NOISE_POLLUTION.NOISY.TIER2);
             return def;
+        }
+
+        internal static void GetConstructionRecipe(Options options, out float[] recipeMasses, out string[] recipeMaterials)
+        {
+            // Keep metal first: ONI uses the first ingredient for the door's element.
+            // Copy the tuning arrays so optional costs cannot change other recipes.
+            var masses = new List<float>(BUILDINGS.CONSTRUCTION_MASS_KG.TIER3);
+            var materials = new List<string>(MATERIALS.ALL_METALS);
+            if (options.ReedFiberCost > 0)
+            {
+                masses.Add(options.ReedFiberCost);
+                // The build menu resolves non-element items through material categories,
+                // not prefab IDs. Use the same fiber category as vanilla carpet tiles.
+                materials.Add(GameTags.BuildingFiber.ToString());
+            }
+            if (options.PlasticCost > 0)
+            {
+                masses.Add(options.PlasticCost);
+                materials.AddRange(MATERIALS.PLASTICS);
+            }
+
+            recipeMasses = masses.ToArray();
+            recipeMaterials = materials.ToArray();
         }
 
         public override void ConfigureBuildingTemplate(GameObject go, Tag prefabTag)

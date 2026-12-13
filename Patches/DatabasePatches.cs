@@ -15,13 +15,25 @@ namespace FastInsulatedSelfSealingAirLock
 
         public static void Postfix()
         {
-            Db.Get().Techs.TryGet(AirlockConstants.Tech)?.unlockedItemIDs.Add(AirlockConstants.BuildingId);
+            if (!RegisterResearchUnlock(Db.Get().Techs.TryGet(AirlockConstants.Tech)))
+            {
+                UnityEngine.Debug.LogWarning("[FISSAC] Research tech " + AirlockConstants.Tech
+                    + " is unavailable; the airlock research unlock was not registered.");
+            }
             ModUtil.AddBuildingToPlanScreen(
                 AirlockConstants.Category,
                 AirlockConstants.BuildingId,
                 "doors",
                 AirlockConstants.AfterBuildingId,
                 ModUtil.BuildingOrdering.After);
+        }
+
+        internal static bool RegisterResearchUnlock(Tech tech)
+        {
+            if (tech == null) return false;
+            if (!tech.unlockedItemIDs.Contains(AirlockConstants.BuildingId))
+                tech.unlockedItemIDs.Add(AirlockConstants.BuildingId);
+            return true;
         }
     }
 }

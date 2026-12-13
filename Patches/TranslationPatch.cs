@@ -57,13 +57,21 @@ namespace FastInsulatedSelfSealingAirLock
                     return;
                 }
 
-                ApplyToType(typeof(ModStrings), "FastInsulatedSelfSealingAirLock.ModStrings", translated);
-                RefreshBuildingStrings();
+                ApplyTranslations(translated);
             }
             catch (Exception ex)
             {
                 UnityEngine.Debug.LogWarning("[FISSAC] Failed to load translation: " + ex.Message);
             }
+        }
+
+        internal static void ApplyTranslations(Dictionary<string, string> translated)
+        {
+            ApplyToType(typeof(ModStrings), "FastInsulatedSelfSealingAirLock.ModStrings", translated);
+            // Options refer to ModStrings.Options.*. Re-register those game keys after
+            // loading the namespaced PO contexts so their English values are replaced.
+            LocString.CreateLocStringKeys(typeof(ModStrings), string.Empty);
+            RefreshBuildingStrings();
         }
 
         private static void ApplyToType(Type type, string path, Dictionary<string, string> translations)
