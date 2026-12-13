@@ -18,6 +18,14 @@ msgctxt "FastInsulatedSelfSealingAirLock.ModStrings.Options.MULTIPLIER_TOOLTIPS"
 msgid "The multiplier base is the speed of the game's native Manual Airlock."
 msgstr "以游戏原生的手动气闸的速度为基数。"
 
+msgctxt "FastInsulatedSelfSealingAirLock.ModStrings.Options.AUTOMATION_TITLE"
+msgid "Enable Automation Input"
+msgstr "启用自动化输入"
+
+msgctxt "FastInsulatedSelfSealingAirLock.ModStrings.Options.AUTOMATION_TOOLTIPS"
+msgid "Off by default. Wires can pass through without controlling the door. When enabled, green opens the door and red locks it. Restart required."
+msgstr "默认关闭。自动化线可以穿过气闸而不影响其开关。启用后，绿色信号会打开气闸，红色信号会锁定气闸。需要重启游戏。"
+
 msgctxt "FastInsulatedSelfSealingAirLock.ModStrings.Options.DEBUG_LOGGING_TITLE"
 msgid "Debug Logging"
 msgstr "调试日志"

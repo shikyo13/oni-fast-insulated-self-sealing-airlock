@@ -12,6 +12,8 @@ namespace FastInsulatedSelfSealingAirLock
             public static LocString REED_FIBER_TOOLTIPS = "Add 0-200 kg of Reed Fiber to the normal metal construction cost. 0 disables this extra cost (default). Applies to new construction after restarting; existing doors remain usable.";
             public static LocString PLASTIC_TITLE = "Additional Plastic (kg)";
             public static LocString PLASTIC_TOOLTIPS = "Add 0-200 kg of Plastic to the normal metal construction cost. 0 disables this extra cost (default). Applies to new construction after restarting; existing doors remain usable.";
+            public static LocString AUTOMATION_TITLE = "Enable Automation Input";
+            public static LocString AUTOMATION_TOOLTIPS = "Off by default. Wires can pass through without controlling the door. When enabled, green opens the door and red locks it. Restart required.";
             public static LocString DEBUG_LOGGING_TITLE = "Debug Logging";
             public static LocString DEBUG_LOGGING_TOOLTIPS = "Write detailed diagnostics to FISSAC.log next to Player.log. Enable only when troubleshooting.";
         }

@@ -54,6 +54,11 @@ namespace FastInsulatedSelfSealingAirLock
             set => plasticCost = Math.Max(0, Math.Min(200, value));
         }
 
+        [RestartRequired]
+        [Option("ModStrings.Options.AUTOMATION_TITLE", "ModStrings.Options.AUTOMATION_TOOLTIPS", null)]
+        [JsonProperty]
+        public bool EnableAutomation { get; set; }
+
         [Option("ModStrings.Options.DEBUG_LOGGING_TITLE", "ModStrings.Options.DEBUG_LOGGING_TOOLTIPS", null)]
         [JsonProperty]
         public bool DebugLogging { get; set; }

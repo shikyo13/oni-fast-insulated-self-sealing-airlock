@@ -18,6 +18,14 @@ msgctxt "FastInsulatedSelfSealingAirLock.ModStrings.Options.MULTIPLIER_TOOLTIPS"
 msgid "The multiplier base is the speed of the game's native Manual Airlock."
 msgstr "배율 기준은 게임 기본 수동 에어락의 속도입니다."
 
+msgctxt "FastInsulatedSelfSealingAirLock.ModStrings.Options.AUTOMATION_TITLE"
+msgid "Enable Automation Input"
+msgstr "자동화 입력 활성화"
+
+msgctxt "FastInsulatedSelfSealingAirLock.ModStrings.Options.AUTOMATION_TOOLTIPS"
+msgid "Off by default. Wires can pass through without controlling the door. When enabled, green opens the door and red locks it. Restart required."
+msgstr "기본값은 꺼짐입니다. 자동화 전선이 문을 지나가도 문을 제어하지 않습니다. 켜면 녹색 신호로 문이 열리고 빨간색 신호로 잠깁니다. 재시작이 필요합니다."
+
 msgctxt "FastInsulatedSelfSealingAirLock.ModStrings.Options.DEBUG_LOGGING_TITLE"
 msgid "Debug Logging"
 msgstr "디버그 로깅"

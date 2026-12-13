@@ -18,6 +18,14 @@ msgctxt "FastInsulatedSelfSealingAirLock.ModStrings.Options.MULTIPLIER_TOOLTIPS"
 msgid "The multiplier base is the speed of the game's native Manual Airlock."
 msgstr "倍率はゲーム標準の手動エアロックの速度を基準にします。"
 
+msgctxt "FastInsulatedSelfSealingAirLock.ModStrings.Options.AUTOMATION_TITLE"
+msgid "Enable Automation Input"
+msgstr "自動化入力を有効にする"
+
+msgctxt "FastInsulatedSelfSealingAirLock.ModStrings.Options.AUTOMATION_TOOLTIPS"
+msgid "Off by default. Wires can pass through without controlling the door. When enabled, green opens the door and red locks it. Restart required."
+msgstr "初期設定ではオフです。自動化ワイヤーがドアを通っても動作に影響しません。有効にすると緑信号でドアが開き、赤信号で施錠されます。再起動が必要です。"
+
 msgctxt "FastInsulatedSelfSealingAirLock.ModStrings.Options.DEBUG_LOGGING_TITLE"
 msgid "Debug Logging"
 msgstr "デバッグログ"
