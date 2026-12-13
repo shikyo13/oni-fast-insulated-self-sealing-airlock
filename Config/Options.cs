@@ -57,7 +57,7 @@ namespace FastInsulatedSelfSealingAirLock
         [RestartRequired]
         [Option("ModStrings.Options.AUTOMATION_TITLE", "ModStrings.Options.AUTOMATION_TOOLTIPS", null)]
         [JsonProperty]
-        public bool EnableAutomation { get; set; }
+        public bool EnableAutomation { get; set; } = true;
 
         [Option("ModStrings.Options.DEBUG_LOGGING_TITLE", "ModStrings.Options.DEBUG_LOGGING_TOOLTIPS", null)]
         [JsonProperty]

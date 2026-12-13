@@ -23,8 +23,24 @@ msgid "Enable Automation Input"
 msgstr "Povolit automatizační vstup"
 
 msgctxt "FastInsulatedSelfSealingAirLock.ModStrings.Options.AUTOMATION_TOOLTIPS"
-msgid "Off by default. Wires can pass through without controlling the door. When enabled, green opens the door and red locks it. Restart required."
-msgstr "Ve výchozím stavu vypnuto. Vodiče mohou procházet dveřmi, aniž by je ovládaly. Po zapnutí zelený signál dveře otevře a červený je zamkne. Vyžaduje restart."
+msgid "On by default. Green opens the door and red locks it. Existing through-wires are ignored until you select Use Wire on the door. Restart required."
+msgstr "Ve výchozím stavu zapnuto. Zelený signál dveře otevře a červený je zamkne. Stávající průchozí vodiče se ignorují, dokud u dveří nezvolíte Použít vodič. Vyžaduje restart."
+
+msgctxt "FastInsulatedSelfSealingAirLock.ModStrings.Options.USE_WIRE"
+msgid "Use Wire"
+msgstr "Použít vodič"
+
+msgctxt "FastInsulatedSelfSealingAirLock.ModStrings.Options.USE_WIRE_TOOLTIP"
+msgid "Let this wire control the door. Green opens it and red locks it."
+msgstr "Tento vodič bude ovládat dveře. Zelený signál je otevře a červený je zamkne."
+
+msgctxt "FastInsulatedSelfSealingAirLock.ModStrings.Options.IGNORE_WIRE"
+msgid "Ignore Wire"
+msgstr "Ignorovat vodič"
+
+msgctxt "FastInsulatedSelfSealingAirLock.ModStrings.Options.IGNORE_WIRE_TOOLTIP"
+msgid "Keep the current door mode and ignore signals from this wire. Select Auto to restore self-sealing."
+msgstr "Zachová režim dveří a ignoruje signály z tohoto vodiče. Automatické utěsnění obnovíte výběrem automatického režimu."
 
 msgctxt "FastInsulatedSelfSealingAirLock.ModStrings.Options.DEBUG_LOGGING_TITLE"
 msgid "Debug Logging"

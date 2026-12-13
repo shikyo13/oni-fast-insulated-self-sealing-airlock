@@ -40,7 +40,6 @@ namespace FastInsulatedSelfSealingAirLock
             def.PermittedRotations = PermittedRotations.R90;
             def.SceneLayer = Grid.SceneLayer.TileMain;
             def.ForegroundLayer = Grid.SceneLayer.InteriorWall;
-            // A port would attach to any existing wire that crosses the door.
             if (options.EnableAutomation)
                 def.LogicInputPorts = DoorConfig.CreateSingleInputPortList(new CellOffset(0, 0));
 
@@ -98,6 +97,7 @@ namespace FastInsulatedSelfSealingAirLock
         public override void DoPostConfigureComplete(GameObject go)
         {
             go.AddOrGet<AirlockConstructionCosts>();
+            if (options.EnableAutomation) go.AddOrGet<AirlockAutomation>();
             go.AddOrGet<AirlockTemperature>();
             go.GetComponent<AccessControl>().controlEnabled = true;
             go.GetComponent<KBatchedAnimController>().initialAnim = "closed";

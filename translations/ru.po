@@ -23,8 +23,24 @@ msgid "Enable Automation Input"
 msgstr "Включить вход автоматики"
 
 msgctxt "FastInsulatedSelfSealingAirLock.ModStrings.Options.AUTOMATION_TOOLTIPS"
-msgid "Off by default. Wires can pass through without controlling the door. When enabled, green opens the door and red locks it. Restart required."
-msgstr "По умолчанию выключен. Провода могут проходить через дверь, не управляя ею. Если включить вход, зелёный сигнал откроет дверь, а красный запрёт её. Требуется перезапуск игры."
+msgid "On by default. Green opens the door and red locks it. Existing through-wires are ignored until you select Use Wire on the door. Restart required."
+msgstr "По умолчанию включён. Зелёный сигнал открывает дверь, красный запирает. Провода, которые уже проходят через дверь, игнорируются, пока вы не выберете «Использовать провод» в меню двери. Требуется перезапуск игры."
+
+msgctxt "FastInsulatedSelfSealingAirLock.ModStrings.Options.USE_WIRE"
+msgid "Use Wire"
+msgstr "Использовать провод"
+
+msgctxt "FastInsulatedSelfSealingAirLock.ModStrings.Options.USE_WIRE_TOOLTIP"
+msgid "Let this wire control the door. Green opens it and red locks it."
+msgstr "Разрешить этому проводу управлять дверью. Зелёный сигнал открывает её, красный запирает."
+
+msgctxt "FastInsulatedSelfSealingAirLock.ModStrings.Options.IGNORE_WIRE"
+msgid "Ignore Wire"
+msgstr "Игнорировать провод"
+
+msgctxt "FastInsulatedSelfSealingAirLock.ModStrings.Options.IGNORE_WIRE_TOOLTIP"
+msgid "Keep the current door mode and ignore signals from this wire. Select Auto to restore self-sealing."
+msgstr "Сохранить текущий режим двери и игнорировать сигналы этого провода. Чтобы восстановить герметичность, выберите режим «Авто»."
 
 msgctxt "FastInsulatedSelfSealingAirLock.ModStrings.Options.DEBUG_LOGGING_TITLE"
 msgid "Debug Logging"

@@ -30,6 +30,7 @@ namespace FastInsulatedSelfSealingAirLock
             PatchClass(harmony, typeof(DoorSetSimStatePatch));
             PatchClass(harmony, typeof(DoorOpenedTemperaturePatch));
             PatchClass(harmony, typeof(DoorControlStatePatch));
+            PatchClass(harmony, typeof(AirlockLogicPatch));
             PatchClass(harmony, typeof(DoorOnSpawnPatch));
             PatchClass(harmony, typeof(DoorCleanUpPatch));
             PatchClass(harmony, typeof(GameLeakSamplerPatch));

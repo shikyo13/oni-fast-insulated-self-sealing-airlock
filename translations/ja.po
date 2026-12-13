@@ -23,8 +23,24 @@ msgid "Enable Automation Input"
 msgstr "自動化入力を有効にする"
 
 msgctxt "FastInsulatedSelfSealingAirLock.ModStrings.Options.AUTOMATION_TOOLTIPS"
-msgid "Off by default. Wires can pass through without controlling the door. When enabled, green opens the door and red locks it. Restart required."
-msgstr "初期設定ではオフです。自動化ワイヤーがドアを通っても動作に影響しません。有効にすると緑信号でドアが開き、赤信号で施錠されます。再起動が必要です。"
+msgid "On by default. Green opens the door and red locks it. Existing through-wires are ignored until you select Use Wire on the door. Restart required."
+msgstr "初期設定はオンです。緑信号で開き、赤信号で施錠されます。既にドアを通り抜けているワイヤーは、ドアで「ワイヤーを使用」を選ぶまで無視されます。再起動が必要です。"
+
+msgctxt "FastInsulatedSelfSealingAirLock.ModStrings.Options.USE_WIRE"
+msgid "Use Wire"
+msgstr "ワイヤーを使用"
+
+msgctxt "FastInsulatedSelfSealingAirLock.ModStrings.Options.USE_WIRE_TOOLTIP"
+msgid "Let this wire control the door. Green opens it and red locks it."
+msgstr "このワイヤーでドアを制御します。緑信号で開き、赤信号で施錠されます。"
+
+msgctxt "FastInsulatedSelfSealingAirLock.ModStrings.Options.IGNORE_WIRE"
+msgid "Ignore Wire"
+msgstr "ワイヤーを無視"
+
+msgctxt "FastInsulatedSelfSealingAirLock.ModStrings.Options.IGNORE_WIRE_TOOLTIP"
+msgid "Keep the current door mode and ignore signals from this wire. Select Auto to restore self-sealing."
+msgstr "現在のモードを維持し、このワイヤーからの信号を無視します。自動密閉に戻すには自動モードを選んでください。"
 
 msgctxt "FastInsulatedSelfSealingAirLock.ModStrings.Options.DEBUG_LOGGING_TITLE"
 msgid "Debug Logging"

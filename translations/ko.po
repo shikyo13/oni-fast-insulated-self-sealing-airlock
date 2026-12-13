@@ -23,8 +23,24 @@ msgid "Enable Automation Input"
 msgstr "자동화 입력 활성화"
 
 msgctxt "FastInsulatedSelfSealingAirLock.ModStrings.Options.AUTOMATION_TOOLTIPS"
-msgid "Off by default. Wires can pass through without controlling the door. When enabled, green opens the door and red locks it. Restart required."
-msgstr "기본값은 꺼짐입니다. 자동화 전선이 문을 지나가도 문을 제어하지 않습니다. 켜면 녹색 신호로 문이 열리고 빨간색 신호로 잠깁니다. 재시작이 필요합니다."
+msgid "On by default. Green opens the door and red locks it. Existing through-wires are ignored until you select Use Wire on the door. Restart required."
+msgstr "기본값은 켜짐입니다. 녹색 신호는 문을 열고 빨간색 신호는 문을 잠급니다. 기존에 문을 통과하던 전선은 문에서 〈전선 사용〉을 선택할 때까지 무시됩니다. 재시작이 필요합니다."
+
+msgctxt "FastInsulatedSelfSealingAirLock.ModStrings.Options.USE_WIRE"
+msgid "Use Wire"
+msgstr "전선 사용"
+
+msgctxt "FastInsulatedSelfSealingAirLock.ModStrings.Options.USE_WIRE_TOOLTIP"
+msgid "Let this wire control the door. Green opens it and red locks it."
+msgstr "이 전선으로 문을 제어합니다. 녹색 신호는 문을 열고 빨간색 신호는 문을 잠급니다."
+
+msgctxt "FastInsulatedSelfSealingAirLock.ModStrings.Options.IGNORE_WIRE"
+msgid "Ignore Wire"
+msgstr "전선 무시"
+
+msgctxt "FastInsulatedSelfSealingAirLock.ModStrings.Options.IGNORE_WIRE_TOOLTIP"
+msgid "Keep the current door mode and ignore signals from this wire. Select Auto to restore self-sealing."
+msgstr "현재 모드를 유지하고 이 전선의 신호를 무시합니다. 자동 밀폐를 복원하려면 자동 모드를 선택하세요."
 
 msgctxt "FastInsulatedSelfSealingAirLock.ModStrings.Options.DEBUG_LOGGING_TITLE"
 msgid "Debug Logging"

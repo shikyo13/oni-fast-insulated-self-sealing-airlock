@@ -23,8 +23,24 @@ msgid "Enable Automation Input"
 msgstr "Activer l'entrée d'automatisation"
 
 msgctxt "FastInsulatedSelfSealingAirLock.ModStrings.Options.AUTOMATION_TOOLTIPS"
-msgid "Off by default. Wires can pass through without controlling the door. When enabled, green opens the door and red locks it. Restart required."
-msgstr "Désactivée par défaut. Les câbles peuvent traverser la porte sans la commander. Si cette option est activée, un signal vert ouvre la porte et un signal rouge la verrouille. Redémarrage requis."
+msgid "On by default. Green opens the door and red locks it. Existing through-wires are ignored until you select Use Wire on the door. Restart required."
+msgstr "Activée par défaut. Le vert ouvre la porte, le rouge la verrouille. Les câbles qui traversent déjà la porte sont ignorés tant que vous ne sélectionnez pas « Utiliser le câble » sur la porte. Redémarrage requis."
+
+msgctxt "FastInsulatedSelfSealingAirLock.ModStrings.Options.USE_WIRE"
+msgid "Use Wire"
+msgstr "Utiliser le câble"
+
+msgctxt "FastInsulatedSelfSealingAirLock.ModStrings.Options.USE_WIRE_TOOLTIP"
+msgid "Let this wire control the door. Green opens it and red locks it."
+msgstr "Ce câble commande la porte. Le vert l'ouvre, le rouge la verrouille."
+
+msgctxt "FastInsulatedSelfSealingAirLock.ModStrings.Options.IGNORE_WIRE"
+msgid "Ignore Wire"
+msgstr "Ignorer le câble"
+
+msgctxt "FastInsulatedSelfSealingAirLock.ModStrings.Options.IGNORE_WIRE_TOOLTIP"
+msgid "Keep the current door mode and ignore signals from this wire. Select Auto to restore self-sealing."
+msgstr "Conserve le mode actuel et ignore les signaux de ce câble. Sélectionnez le mode automatique pour rétablir l'étanchéité."
 
 msgctxt "FastInsulatedSelfSealingAirLock.ModStrings.Options.DEBUG_LOGGING_TITLE"
 msgid "Debug Logging"

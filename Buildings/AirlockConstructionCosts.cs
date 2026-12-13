@@ -25,7 +25,10 @@ namespace FastInsulatedSelfSealingAirLock
         private static void Postfix(BuildingDef __instance, GameObject __result)
         {
             if (__instance.PrefabID == AirlockConstants.BuildingId && __result != null)
+            {
                 __result.GetComponent<AirlockConstructionCosts>()?.Record(__instance.Mass);
+                __result.GetComponent<AirlockAutomation>()?.OnBuilt();
+            }
         }
     }
 

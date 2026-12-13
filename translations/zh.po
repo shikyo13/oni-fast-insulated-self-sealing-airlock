@@ -23,8 +23,24 @@ msgid "Enable Automation Input"
 msgstr "启用自动化输入"
 
 msgctxt "FastInsulatedSelfSealingAirLock.ModStrings.Options.AUTOMATION_TOOLTIPS"
-msgid "Off by default. Wires can pass through without controlling the door. When enabled, green opens the door and red locks it. Restart required."
-msgstr "默认关闭。自动化线可以穿过气闸而不影响其开关。启用后，绿色信号会打开气闸，红色信号会锁定气闸。需要重启游戏。"
+msgid "On by default. Green opens the door and red locks it. Existing through-wires are ignored until you select Use Wire on the door. Restart required."
+msgstr "默认启用。绿色信号打开气闸，红色信号锁定气闸。原本穿过气闸的自动化线会被忽略，直到你在气闸面板中选择“使用此线”。需要重启游戏。"
+
+msgctxt "FastInsulatedSelfSealingAirLock.ModStrings.Options.USE_WIRE"
+msgid "Use Wire"
+msgstr "使用此线"
+
+msgctxt "FastInsulatedSelfSealingAirLock.ModStrings.Options.USE_WIRE_TOOLTIP"
+msgid "Let this wire control the door. Green opens it and red locks it."
+msgstr "允许此自动化线控制气闸。绿色信号打开气闸，红色信号锁定气闸。"
+
+msgctxt "FastInsulatedSelfSealingAirLock.ModStrings.Options.IGNORE_WIRE"
+msgid "Ignore Wire"
+msgstr "忽略此线"
+
+msgctxt "FastInsulatedSelfSealingAirLock.ModStrings.Options.IGNORE_WIRE_TOOLTIP"
+msgid "Keep the current door mode and ignore signals from this wire. Select Auto to restore self-sealing."
+msgstr "保持气闸当前模式，忽略此自动化线的信号。选择自动模式即可恢复自动密封。"
 
 msgctxt "FastInsulatedSelfSealingAirLock.ModStrings.Options.DEBUG_LOGGING_TITLE"
 msgid "Debug Logging"
